@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penile Filler Meta-Analysis Data Extraction</title>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        const { Download, Plus, Trash2, Copy } = lucide;
+
+        const DataExtractionForm = () => {
+          const [studies, setStudies] = useState([
+            {
+              id: 1,
+              author: 'Example Study',
+              year: '2023',
+              country: 'USA',
+              journal: 'J Aesthetic Med',
+              studyDesign: 'Prospective cohort',
+              sampleSize: 45,
+              setting: 'Private clinic',
+              followUpMin: 6,
+              followUpMax: 12,
+              followUpMean: 9,
+              funding: 'None',
+              ageMean: 38,
+              ageSD: 5.2,
+              ageRange: '28-52',
+              indication: 'Cosmetic',
+              baselineGirthMean: 10.2,
+              baselineGirthSD: 0.8,
+              fillerType: 'HA',
+              fillerBrand: 'Juvederm',
+              volumeMean: 15,
+              volumeSD: 3,
+              injectionTechnique: 'Subcutaneous',
+              numSessions: 1,
+              anesthesia: 'Local',
+              satisfactionScale: '1-10 numeric',
+              satisfactionMean: 8.2,
+              satisfactionSD: 1.5,
+              satisfactionTimepoint: '6 months',
+              satisfactionN: 45,
+              postGirthMean: 12.1,
+              postGirthSD: 0.9,
+              girthChange: 1.9,
+              girthChangeSD: 0.6,
+              girthTimepoint: '6 months',
+              girthMethod: 'Tape measure',
+              durationMean: 9,
+              durationSD: 2,
+              repeatTreatmentPct: 15,
+              nodulesN: 5,
+              nodulesPct: 11.1,
+              granulomasN: 0,
+              granulomasPct: 0,
+              infectionN: 1,
+              infectionPct: 2.2,
+              migrationN: 2,
+              migrationPct: 4.4,
+              asymmetryN: 3,
+              asymmetryPct: 6.7,
+              erectilePainN: 4,
+              erectilePainPct: 8.9,
+              vascularN: 0,
+              vascularPct: 0,
+              necrosisN: 0,
+              necrosisPct: 0,
+              removalN: 1,
+              removalPct: 2.2,
+              anyAEN: 8,
+              anyAEPct: 17.8,
+              nosScore: 7,
+              qualityNotes: 'Good follow-up, clear methodology'
+            }
+          ]);
+
+          const [activeTab, setActiveTab] = useState('study');
+
+          const addStudy = () => {
+            const newStudy = {
+              id: studies.length + 1,
+              author: '', year: '', country: '', journal: '', studyDesign: '', sampleSize: '',
+              setting: '', followUpMin: '', followUpMax: '', followUpMean: '', funding: '',
+              ageMean: '', ageSD: '', ageRange: '', indication: '', baselineGirthMean: '', baselineGirthSD: '',
+              fillerType: '', fillerBrand: '', volumeMean: '', volumeSD: '', injectionTechnique: '',
+              numSessions: '', anesthesia: '', satisfactionScale: '', satisfactionMean: '', satisfactionSD: '',
+              satisfactionTimepoint: '', satisfactionN: '', postGirthMean: '', postGirthSD: '',
+              girthChange: '', girthChangeSD: '', girthTimepoint: '', girthMethod: '', durationMean: '',
+              durationSD: '', repeatTreatmentPct: '', nodulesN: '', nodulesPct: '', granulomasN: '',
+              granulomasPct: '', infectionN: '', infectionPct: '', migrationN: '', migrationPct: '',
+              asymmetryN: '', asymmetryPct: '', erectilePainN: '', erectilePainPct: '', vascularN: '',
+              vascularPct: '', necrosisN: '', necrosisPct: '', removalN: '', removalPct: '',
+              anyAEN: '', anyAEPct: '', nosScore: '', qualityNotes: ''
+            };
+            setStudies([...studies, newStudy]);
+          };
+
+          const deleteStudy = (id) => {
+            if (confirm('Are you sure you want to delete this study?')) {
+              setStudies(studies.filter(study => study.id !== id));
+            }
+          };
+
+          const duplicateStudy = (study) => {
+            const newStudy = { ...study, id: studies.length + 1, author: study.author + ' (copy)' };
+            setStudies([...studies, newStudy]);
+          };
+
+          const updateStudy = (id, field, value) => {
+            setStudies(studies.map(study => 
+              study.id === id ? { ...study, [field]: value } : study
+            ));
+          };
+
+          const exportToCSV = () => {
+            const headers = [
+              'Author', 'Year', 'Country', 'Journal', 'Study Design', 'Sample Size', 'Setting',
+              'Follow-up Min (mo)', 'Follow-up Max (mo)', 'Follow-up Mean (mo)', 'Funding',
+              'Age Mean', 'Age SD', 'Age Range', 'Indication', 'Baseline Girth Mean (cm)', 'Baseline Girth SD',
+              'Filler Type', 'Filler Brand', 'Volume Mean (mL)', 'Volume SD', 'Injection Technique',
+              'Number of Sessions', 'Anesthesia', 'Satisfaction Scale', 'Satisfaction Mean', 'Satisfaction SD',
+              'Satisfaction Timepoint', 'Satisfaction N', 'Post-Girth Mean (cm)', 'Post-Girth SD',
+              'Girth Change Mean (cm)', 'Girth Change SD', 'Girth Timepoint', 'Girth Method',
+              'Duration Mean (mo)', 'Duration SD', 'Repeat Treatment %', 'Nodules N', 'Nodules %',
+              'Granulomas N', 'Granulomas %', 'Infection N', 'Infection %', 'Migration N', 'Migration %',
+              'Asymmetry N', 'Asymmetry %', 'Erectile Pain N', 'Erectile Pain %', 'Vascular N', 'Vascular %',
+              'Necrosis N', 'Necrosis %', 'Removal N', 'Removal %', 'Any AE N', 'Any AE %',
+              'NOS Score', 'Quality Notes'
+            ];
+
+            const csvContent = [
+              headers.join(','),
+              ...studies.map(s => [
+                s.author, s.year, s.country, s.journal, s.studyDesign, s.sampleSize, s.setting,
+                s.followUpMin, s.followUpMax, s.followUpMean, s.funding,
+                s.ageMean, s.ageSD, s.ageRange, s.indication, s.baselineGirthMean, s.baselineGirthSD,
+                s.fillerType, s.fillerBrand, s.volumeMean, s.volumeSD, s.injectionTechnique,
+                s.numSessions, s.anesthesia, s.satisfactionScale, s.satisfactionMean, s.satisfactionSD,
+                s.satisfactionTimepoint, s.satisfactionN, s.postGirthMean, s.postGirthSD,
+                s.girthChange, s.girthChangeSD, s.girthTimepoint, s.girthMethod,
+                s.durationMean, s.durationSD, s.repeatTreatmentPct, s.nodulesN, s.nodulesPct,
+                s.granulomasN, s.granulomasPct, s.infectionN, s.infectionPct, s.migrationN, s.migrationPct,
+                s.asymmetryN, s.asymmetryPct, s.erectilePainN, s.erectilePainPct, s.vascularN, s.vascularPct,
+                s.necrosisN, s.necrosisPct, s.removalN, s.removalPct, s.anyAEN, s.anyAEPct,
+                s.nosScore, s.qualityNotes
+              ].map(val => `"${val}"`).join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'penile_filler_data_extraction.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+          };
+
+          const renderField = (study, field, label, type = 'text') => (
+            <div className="mb-3">
+              <label className="block text-xs font-medium text-gray-700 mb-1">{label}</label>
+              <input
+                type={type}
+                value={study[field] || ''}
+                onChange={(e) => updateStudy(study.id, field, e.target.value)}
+                className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+          );
+
+          const renderSelect = (study, field, label, options) => (
+            <div className="mb-3">
+              <label className="block text-xs font-medium text-gray-700 mb-1">{label}</label>
+              <select
+                value={study[field] || ''}
+                onChange={(e) => updateStudy(study.id, field, e.target.value)}
+                className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="">Select...</option>
+                {options.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+              </select>
+            </div>
+          );
+
+          return (
+            <div className="w-full min-h-screen bg-gray-50">
+              {/* Header */}
+              <div className="bg-white border-b border-gray-200 px-6 py-4">
+                <div className="flex justify-between items-center flex-wrap gap-4">
+                  <div>
+                    <h1 className="text-2xl font-bold text-gray-900">Penile Filler Meta-Analysis</h1>
+                    <p className="text-sm text-gray-600 mt-1">Data Extraction Form - {studies.length} studies</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={addStudy}
+                      className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                      <Plus size={18} />
+                      Add Study
+                    </button>
+                    <button
+                      onClick={exportToCSV}
+                      className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    >
+                      <Download size={18} />
+                      Export CSV
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Main Content */}
+              <div className="max-w-7xl mx-auto px-6 py-6">
+                {studies.map((study, index) => (
+                  <div key={study.id} className="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
+                    {/* Study Header */}
+                    <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center flex-wrap gap-2">
+                      <h2 className="text-lg font-semibold text-gray-900">
+                        Study {index + 1}: {study.author || 'New Study'} ({study.year || 'Year'})
+                      </h2>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => duplicateStudy(study)}
+                          className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                          title="Duplicate"
+                        >
+                          <Copy size={18} />
+                        </button>
+                        <button
+                          onClick={() => deleteStudy(study.id)}
+                          className="p-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                          title="Delete"
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Tabs */}
+                    <div className="border-b border-gray-200 overflow-x-auto">
+                      <div className="flex gap-1 px-6 min-w-max">
+                        {['study', 'population', 'intervention', 'outcomes', 'complications', 'quality'].map(tab => (
+                          <button
+                            key={tab}
+                            onClick={() => setActiveTab(tab)}
+                            className={`px-4 py-3 text-sm font-medium capitalize transition-colors whitespace-nowrap ${
+                              activeTab === tab
+                                ? 'text-blue-600 border-b-2 border-blue-600'
+                                : 'text-gray-600 hover:text-gray-900'
+                            }`}
+                          >
+                            {tab}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Tab Content */}
+                    <div className="p-6">
+                      {activeTab === 'study' && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {renderField(study, 'author', 'Author (Last name et al.)')}
+                          {renderField(study, 'year', 'Year', 'number')}
+                          {renderField(study, 'country', 'Country')}
+                          {renderField(study, 'journal', 'Journal')}
+                          {renderSelect(study, 'studyDesign', 'Study Design', [
+                            'Prospective cohort',
+                            'Retrospective cohort',
+                            'Case series',
+                            'Comparative study'
+                          ])}
+                          {renderField(study, 'sampleSize', 'Sample Size (n)', 'number')}
+                          {renderField(study, 'setting', 'Setting')}
+                          {renderField(study, 'followUpMin', 'Follow-up Min (months)', 'number')}
+                          {renderField(study, 'followUpMax', 'Follow-up Max (months)', 'number')}
+                          {renderField(study, 'followUpMean', 'Follow-up Mean (months)', 'number')}
+                          {renderField(study, 'funding', 'Funding Source')}
+                        </div>
+                      )}
+
+                      {activeTab === 'population' && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {renderField(study, 'ageMean', 'Age Mean', 'number')}
+                          {renderField(study, 'ageSD', 'Age SD', 'number')}
+                          {renderField(study, 'ageRange', 'Age Range (e.g., 28-52)')}
+                          {renderSelect(study, 'indication', 'Indication', [
+                            'Cosmetic',
+                            'Atrophy',
+                            'Post-surgery',
+                            'Mixed'
+                          ])}
+                          {renderField(study, 'baselineGirthMean', 'Baseline Girth Mean (cm)', 'number')}
+                          {renderField(study, 'baselineGirthSD', 'Baseline Girth SD (cm)', 'number')}
+                        </div>
+                      )}
+
+                      {activeTab === 'intervention' && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {renderSelect(study, 'fillerType', 'Filler Type', [
+                            'HA',
+                            'PMMA',
+                            'PLLA',
+                            'CaHA',
+                            'Silicone',
+                            'Fat grafting',
+                            'Mixed'
+                          ])}
+                          {renderField(study, 'fillerBrand', 'Filler Brand Name')}
+                          {renderField(study, 'volumeMean', 'Volume Mean (mL)', 'number')}
+                          {renderField(study, 'volumeSD', 'Volume SD (mL)', 'number')}
+                          {renderSelect(study, 'injectionTechnique', 'Injection Technique', [
+                            'Subcutaneous',
+                            'Subfascial',
+                            'Intradermal',
+                            'Mixed',
+                            'Not specified'
+                          ])}
+                          {renderField(study, 'numSessions', 'Number of Sessions', 'number')}
+                          {renderSelect(study, 'anesthesia', 'Anesthesia', [
+                            'Local',
+                            'Topical',
+                            'Regional',
+                            'General',
+                            'None'
+                          ])}
+                        </div>
+                      )}
+
+                      {activeTab === 'outcomes' && (
+                        <div className="space-y-6">
+                          <div>
+                            <h3 className="text-md font-semibold text-gray-900 mb-3">Satisfaction</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                              {renderSelect(study, 'satisfactionScale', 'Satisfaction Scale', [
+                                '1-10 numeric',
+                                'Likert (1-5)',
+                                'Yes/No binary',
+                                'VAS (0-100)',
+                                'Other'
+                              ])}
+                              {renderField(study, 'satisfactionMean', 'Satisfaction Mean', 'number')}
+                              {renderField(study, 'satisfactionSD', 'Satisfaction SD', 'number')}
+                              {renderField(study, 'satisfactionTimepoint', 'Timepoint (e.g., 6 months)')}
+                              {renderField(study, 'satisfactionN', 'Sample Size for Satisfaction', 'number')}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h3 className="text-md font-semibold text-gray-900 mb-3">Girth Change</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                              {renderField(study, 'postGirthMean', 'Post-Girth Mean (cm)', 'number')}
+                              {renderField(study, 'postGirthSD', 'Post-Girth SD (cm)', 'number')}
+                              {renderField(study, 'girthChange', 'Girth Change Mean (cm)', 'number')}
+                              {renderField(study, 'girthChangeSD', 'Girth Change SD (cm)', 'number')}
+                              {renderField(study, 'girthTimepoint', 'Measurement Timepoint')}
+                              {renderSelect(study, 'girthMethod', 'Measurement Method', [
+                                'Tape measure',
+                                'Caliper',
+                                'Ultrasound',
+                                'Not specified'
+                              ])}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h3 className="text-md font-semibold text-gray-900 mb-3">Longevity</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                              {renderField(study, 'durationMean', 'Duration Mean (months)', 'number')}
+                              {renderField(study, 'durationSD', 'Duration SD (months)', 'number')}
+                              {renderField(study, 'repeatTreatmentPct', 'Repeat Treatment %', 'number')}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {activeTab === 'complications' && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          {[
+                            { label: 'Nodules/Lumps', prefix: 'nodules' },
+                            { label: 'Granulomas', prefix: 'granulomas' },
+                            { label: 'Infection', prefix: 'infection' },
+                            { label: 'Migration', prefix: 'migration' },
+                            { label: 'Asymmetry', prefix: 'asymmetry' },
+                            { label: 'Erectile Pain', prefix: 'erectilePain' },
+                            { label: 'Vascular Compromise', prefix: 'vascular' },
+                            { label: 'Skin Necrosis', prefix: 'necrosis' },
+                            { label: 'Removal/Reversal', prefix: 'removal' },
+                            { label: 'Any Adverse Event', prefix: 'anyAE' }
+                          ].map(comp => (
+                            <div key={comp.prefix} className="border border-gray-200 rounded-lg p-4">
+                              <h4 className="text-sm font-semibold text-gray-900 mb-3">{comp.label}</h4>
+                              <div className="grid grid-cols-2 gap-3">
+                                {renderField(study, `${comp.prefix}N`, 'Count (n)', 'number')}
+                                {renderField(study, `${comp.prefix}Pct`, 'Percentage (%)', 'number')}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {activeTab === 'quality' && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {renderField(study, 'nosScore', 'NOS Score (0-9)', 'number')}
+                          <div className="mb-3 md:col-span-2">
+                            <label className="block text-xs font-medium text-gray-700 mb-1">Quality Assessment Notes</label>
+                            <textarea
+                              value={study.qualityNotes || ''}
+                              onChange={(e) => updateStudy(study.id, 'qualityNotes', e.target.value)}
+                              rows={4}
+                              className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              placeholder="Notes on study quality, bias, limitations..."
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+
+                {studies.length === 0 && (
+                  <div className="text-center py-12 bg-white rounded-lg shadow-sm border border-gray-200">
+                    <p className="text-gray-500 mb-4">No studies added yet</p>
+                    <button
+                      onClick={addStudy}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                      <Plus size={18} />
+                      Add First Study
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        };
+
+        ReactDOM.render(<DataExtractionForm />, document.getElementById('root'));
+    </script>
+</body>
+</html>
